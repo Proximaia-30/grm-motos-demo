@@ -119,12 +119,13 @@ footer a{color:var(--or)}
  #ck{max-width:520px;right:auto}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bike img{transform:none}.reveal{opacity:1;transform:none}}
+.vid{max-width:820px;margin:18px auto 0;border-radius:16px;overflow:hidden;border:1px solid rgba(242,106,33,.35)}.vid video{display:block;width:100%;height:auto;background:#000}
 </style>
 </head>
 <body>
 <div id="pre"><img src="img/logo-sm.webp" alt="GRM Motos Rio" width="150" height="150"><div class="bar"><i></i></div></div>
 <header><div class="wrap"><a href="#topo" aria-label="GRM Motos Rio"><img src="img/logo-sm.webp" alt="GRM Motos Rio" width="46" height="46"></a>
-<nav><a href="#motos">Motos</a><a href="#comprar">Como comprar</a><a href="#clientes">Clientes</a><a href="#local">Onde estamos</a></nav>
+<nav><a href="#motos">Motos</a><a href="#video">360&deg;</a><a href="#comprar">Como comprar</a><a href="#clientes">Clientes</a><a href="#local">Onde estamos</a></nav>
 <a class="btn" href="https://wa.me/5521979521798?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20as%20motos%20da%20GRM." rel="noopener">WhatsApp</a></div></header>
 <main id="topo">
 <section class="hero"><div class="lines"></div><div class="wrap">
@@ -143,6 +144,12 @@ footer a{color:var(--or)}
 <article class="card reveal"><div class="ph"><img src="img/lander-frente.webp" alt="Yamaha Lander azul vista 3/4, imagem ilustrativa" loading="lazy" width="1376" height="768"><img class="b" src="img/lander-lado.webp" alt="Yamaha Lander azul de lado, imagem ilustrativa" loading="lazy" width="1376" height="768"><button type="button" data-alt>Ver outro ângulo</button></div><div class="in"><h3>Yamaha Lander 2026</h3><div class="sub">Trail · 0km</div><p>Robusta para rua e estrada, com pegada aventureira.</p><p class="ilus">Imagem ilustrativa</p><a class="btn" href="https://wa.me/5521979521798?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20saber%20sobre%20a%20Yamaha%20Lander%202026." rel="noopener">Consultar no WhatsApp</a></div></article>
 <article class="card reveal"><div class="ph"><img src="img/cb-frente.webp" alt="Honda CB 300F Twister amarela vista 3/4, imagem ilustrativa" loading="lazy" width="1376" height="768"><img class="b" src="img/cb-lado.webp" alt="Honda CB 300F Twister amarela de lado, imagem ilustrativa" loading="lazy" width="1376" height="768"><button type="button" data-alt>Ver outro ângulo</button></div><div class="in"><h3>Honda CB 300F Twister</h3><div class="sub">Naked</div><p>Esportiva e ágil, para quem gosta de pilotar.</p><p class="ilus">Imagem ilustrativa</p><a class="btn" href="https://wa.me/5521979521798?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20saber%20sobre%20a%20Honda%20CB%20300F%20Twister." rel="noopener">Consultar no WhatsApp</a></div></article>
 </div></div></section>
+
+<section id="video"><div class="wrap">
+<span class="tag reveal">360&deg;</span><h2 class="reveal">Veja por todos os lados</h2>
+<p class="lead reveal">Volta completa na Yamaha NMAX. Vídeo ilustrativo, gerado por IA.</p>
+<div class="vid reveal"><video id="v360" muted loop playsinline preload="none" controls poster="img/nmax-360-poster.webp" width="720" height="404" aria-label="Volta de 360 graus em torno da Yamaha NMAX vermelha, vídeo ilustrativo"><source src="img/nmax-360.mp4" type="video/mp4"></video></div>
+</div></section>
 
 <section id="comprar"><div class="wrap">
 <span class="tag reveal">Simples assim</span><h2 class="reveal">Como comprar</h2>
@@ -190,4 +197,5 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){addEventListener('scr
 try{if(!localStorage.getItem('grm_ck'))document.getElementById('ck').classList.add('show')}catch(e){document.getElementById('ck').classList.add('show')}
 ['ok','no'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{try{localStorage.setItem('grm_ck',id)}catch(e){}document.getElementById('ck').classList.remove('show')}));
 </script>
+<script>(function(){var v=document.getElementById("v360");if(!v||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:.4}).observe(v)})();</script>
 </body></html>
