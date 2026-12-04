@@ -38,7 +38,7 @@ body.ready #pre{opacity:0;visibility:hidden}
 @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes load{to{transform:translateX(0)}}
 /* header */
-header{position:fixed;top:0;left:0;right:0;z-index:50;padding:10px 0;background:linear-gradient(#0b0b0bdd,#0b0b0b00)}
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding:10px 0;background:#0b0b0bf2;border-bottom:1px solid #ffffff14;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 header .wrap{display:flex;align-items:center;justify-content:space-between}
 header img{height:46px;width:46px}
 nav{display:none;gap:26px;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase}
@@ -74,8 +74,9 @@ h2{font-size:clamp(1.7rem,5vw,2.8rem);line-height:1.08;margin-bottom:12px;text-t
 .card .ph{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
 .card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .8s}
 .card .ph img.b{opacity:0}
-.card:hover .ph img.b,.card.alt .ph img.b{opacity:1}
-.card:hover .ph img{transform:scale(1.04)}
+.card.alt .ph img.b{opacity:1}
+.card.alt .ph img:not(.b){opacity:0}
+@media(hover:hover){.card:hover .ph img{transform:scale(1.04)}}
 .card .ph button{position:absolute;right:12px;bottom:12px;background:#0b0b0bcc;color:var(--tx);border:1px solid #4a3f37;border-radius:999px;padding:7px 14px;font-size:.78rem;cursor:pointer;z-index:2}
 .card .in{padding:20px}
 .card h3{font-size:1.35rem}
@@ -89,10 +90,10 @@ h2{font-size:clamp(1.7rem,5vw,2.8rem);line-height:1.08;margin-bottom:12px;text-t
 .step span{color:var(--mu)}
 .note{color:#8c8178;font-size:.85rem;margin-top:22px}
 /* clientes */
-.gal{columns:2;column-gap:12px}
-.gal figure{break-inside:avoid;margin-bottom:12px;border-radius:14px;overflow:hidden;position:relative;background:#111}
-.gal img{width:100%;height:auto}
-.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:.68rem;background:linear-gradient(transparent,#000d);color:#e8dfd6}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.gal figure{border-radius:14px;overflow:hidden;background:#111;border:1px solid #ffffff14}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 35%;display:block}
+.gal figcaption{padding:8px 10px;font-size:.7rem;color:#bdb3a8}
 /* local */
 .loc{display:grid;gap:26px}
 .box{background:var(--bg2);border:1px solid #2a221c;border-radius:20px;padding:26px}
@@ -114,12 +115,13 @@ footer a{color:var(--or)}
  .hero .wrap{grid-template-columns:1fr 1.15fr;gap:40px}
  .grid{grid-template-columns:repeat(3,1fr)}
  .steps{grid-template-columns:repeat(3,1fr)}
- .gal{columns:4}
+ .gal{grid-template-columns:repeat(4,1fr)}
  .loc{grid-template-columns:1fr 1fr}
  #ck{max-width:520px;right:auto}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bike img{transform:none}.reveal{opacity:1;transform:none}}
 .vid{max-width:820px;margin:18px auto 0;border-radius:16px;overflow:hidden;border:1px solid rgba(242,106,33,.35)}.vid video{display:block;width:100%;height:auto;background:#000}
+html{scroll-padding-top:72px}
 </style>
 </head>
 <body>
@@ -171,6 +173,8 @@ footer a{color:var(--or)}
 <figure class="reveal"><img src="img/cliente-6.webp" loading="lazy" alt="Entrega de moto GRM Motos"><figcaption>Foto publicada pela loja no Instagram</figcaption></figure>
 <figure class="reveal"><img src="img/cliente-7.webp" loading="lazy" alt="Entrega de moto GRM Motos"><figcaption>Foto publicada pela loja no Instagram</figcaption></figure>
 <figure class="reveal"><img src="img/cliente-8.webp" loading="lazy" alt="Entrega de moto GRM Motos"><figcaption>Foto publicada pela loja no Instagram</figcaption></figure>
+<figure class="reveal"><img src="img/cliente-9.webp" loading="lazy" alt="Entrega de moto GRM Motos"><figcaption>Foto publicada pela loja no Instagram</figcaption></figure>
+<figure class="reveal"><img src="img/cliente-10.webp" loading="lazy" alt="Entrega de moto GRM Motos"><figcaption>Foto publicada pela loja no Instagram</figcaption></figure>
 </div></div></section>
 
 <section id="local"><div class="wrap">
@@ -191,7 +195,7 @@ addEventListener('load',()=>setTimeout(()=>document.body.classList.add('ready'),
 setTimeout(()=>document.body.classList.add('ready'),2500);
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-document.querySelectorAll('[data-alt]').forEach(b=>b.addEventListener('click',()=>b.closest('.card').classList.toggle('alt')));
+document.querySelectorAll('[data-alt]').forEach(b=>b.addEventListener('click',()=>{const c=b.closest('.card');const on=c.classList.toggle('alt');b.setAttribute('aria-pressed',on)}));
 const bk=document.querySelector('.bike img');
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){addEventListener('scroll',()=>{const y=Math.min(scrollY,600);bk.style.marginLeft=(-y*.12)+'px';bk.style.marginTop=(y*.08)+'px'},{passive:true})}
 try{if(!localStorage.getItem('grm_ck'))document.getElementById('ck').classList.add('show')}catch(e){document.getElementById('ck').classList.add('show')}
